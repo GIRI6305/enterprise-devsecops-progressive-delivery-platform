@@ -7,7 +7,7 @@ import java.util.*;
 
 @RestController
 @RequestMapping("/api")
-@CrossOrigin(origins="*")
+@CrossOrigin(origins = "${FRONTEND_URL:http://localhost:5173}")
 public class PlatformController {
   private final PlatformService service;
   public PlatformController(PlatformService service){this.service=service;}
