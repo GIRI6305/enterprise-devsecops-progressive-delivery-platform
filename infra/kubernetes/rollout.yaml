@@ -3,6 +3,13 @@ kind: Rollout
 metadata:
   name: payments-api
 spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
   replicas: 6
   strategy:
     canary:
@@ -25,6 +32,12 @@ metadata:
 spec:
   metrics:
     - name: error-rate
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: false
+        capabilities:
+          drop:
+            - ALL
       interval: 30s
       successCondition: result[0] < 1
       provider:
